@@ -1,0 +1,58 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Amiri', Georgia, serif;
+    --font-sans: 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-amiri {
+    font-family: var(--font-display);
+  }
+}
+
+.font-amiri {
+  font-family: 'Amiri', Georgia, serif;
+}
+
+.font-arabic-sans {
+  font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+}
+
+.verse-hemistich {
+  font-family: 'Amiri', Georgia, serif;
+  line-height: 2.15;
+}
+
+.quran-text {
+  font-family: 'Amiri', Georgia, serif;
+  line-height: 2;
+}
+
+/* Custom subtle paper grain pattern without distracting overlays */
+.manuscript-grid {
+  background-image: radial-gradient(rgba(154, 116, 46, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.dark .manuscript-grid {
+  background-image: radial-gradient(rgba(212, 175, 55, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
